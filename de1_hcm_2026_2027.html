@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Dự Đoán Kì Thi Vào Lớp 10 – Đề Số 1 – TP. HCM 2026-2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f9fc;--surface:#ffffff;--primary:#1a3a6b;--accent:#1565c0;
+  --green:#2e7d32;--orange:#e65100;--red:#c62828;
+  --border:#dde3ef;--text:#1c1c1c;--muted:#5a6a8a;--radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* INTRO */
+#intro{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a3a6b 0%,#0d1f3c 100%);}
+.intro-card{background:var(--surface);border-radius:16px;padding:48px 40px;max-width:520px;width:92%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.3);}
+.intro-card .label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.intro-card h1{font-family:'Playfair Display',serif;font-size:20px;color:var(--primary);line-height:1.4;margin-bottom:6px;}
+.intro-card h2{font-size:16px;font-weight:700;color:var(--accent);margin-bottom:20px;}
+.intro-card p{color:var(--muted);font-size:13px;margin-bottom:24px;line-height:1.6;}
+.info-chips{display:flex;gap:8px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+.chip{background:#e8edf8;color:var(--primary);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;}
+.intro-card input{width:100%;padding:13px 18px;border:2px solid var(--border);border-radius:var(--radius);font-size:15px;font-family:inherit;outline:none;background:#f8f9fc;color:var(--text);margin-bottom:16px;}
+.intro-card input:focus{border-color:var(--primary);}
+.btn-start{width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;}
+.btn-start:hover{background:#0d2f6e;}
+
+/* QUIZ */
+#quiz{display:none;}
+.quiz-header{position:sticky;top:0;z-index:100;background:var(--primary);color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.quiz-header .htitle{font-size:13px;font-weight:600;opacity:0.9;}
+.quiz-header .hname{font-size:12px;opacity:0.7;}
+.timer-box{background:rgba(255,255,255,0.15);border-radius:8px;padding:5px 14px;font-size:19px;font-weight:700;letter-spacing:2px;font-family:monospace;}
+.timer-box.urgent{background:rgba(198,40,40,0.7);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+.progress-bar-wrap{background:rgba(255,255,255,0.15);height:4px;}
+.progress-bar-fill{height:4px;background:#64b5f6;transition:width 0.3s;width:0%;}
+
+.quiz-body{max-width:860px;margin:0 auto;padding:24px 20px 60px;}
+
+/* Section headers */
+.section-header{background:var(--primary);color:#fff;border-radius:10px;padding:14px 20px;margin:28px 0 16px;font-size:13px;font-style:italic;line-height:1.6;}
+.section-header strong{display:block;font-size:14px;font-style:normal;margin-bottom:4px;}
+
+/* Question cards */
+.question-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:14px;}
+.q-num{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:8px;}
+.q-text{font-size:14.5px;font-weight:500;line-height:1.7;margin-bottom:14px;}
+.q-sub{font-size:13.5px;color:var(--muted);margin-bottom:12px;line-height:1.6;padding-left:12px;border-left:3px solid var(--border);}
+.options{display:flex;flex-direction:column;gap:7px;}
+.option-label{display:flex;align-items:flex-start;gap:11px;padding:9px 13px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.15s;font-size:14px;line-height:1.5;user-select:none;}
+.option-label:hover{border-color:var(--primary);background:#eef2fb;}
+.option-label input[type="radio"]{display:none;}
+.option-key{min-width:22px;height:22px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0;margin-top:1px;}
+.option-label.selected{border-color:var(--primary);background:#e8edf8;}
+.option-label.selected .option-key{background:var(--primary);color:#fff;}
+
+/* True/False */
+.tf-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);}
+.tf-row:last-child{border-bottom:none;}
+.tf-qtext{flex:1;font-size:14px;line-height:1.6;}
+.tf-btns{display:flex;gap:8px;flex-shrink:0;}
+.tf-btn{padding:6px 16px;border:1.5px solid var(--border);border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;background:#fff;transition:all 0.15s;font-family:inherit;}
+.tf-btn:hover{border-color:var(--primary);}
+.tf-btn.sel-true{background:#e8f5e9;border-color:var(--green);color:var(--green);}
+.tf-btn.sel-false{background:#fdecea;border-color:var(--red);color:var(--red);}
+
+/* Word form */
+.wf-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.wf-row:last-child{border-bottom:none;}
+.wf-num{font-size:11px;font-weight:700;color:var(--accent);width:80px;flex-shrink:0;}
+.wf-q{flex:1;font-size:14px;line-height:1.6;}
+.wf-word{font-size:12px;font-weight:600;color:var(--muted);background:#f0f4ff;padding:2px 8px;border-radius:4px;flex-shrink:0;}
+.wf-input{border:none;border-bottom:2px solid var(--border);outline:none;font-size:14px;font-family:inherit;padding:4px 8px;width:150px;flex-shrink:0;background:transparent;}
+.wf-input:focus{border-color:var(--primary);}
+
+/* Dictionary */
+.dict-box{background:#f8f9fc;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px;font-size:14px;line-height:1.8;}
+.dict-box .word{font-size:22px;font-weight:700;letter-spacing:-0.5px;}
+.dict-box .pos{font-size:12px;color:var(--muted);font-style:italic;}
+.dict-box .pron{color:var(--muted);font-size:13px;}
+.dict-box .def{margin:8px 0 4px;font-style:italic;color:#333;}
+.dict-box .ex{font-style:italic;color:var(--muted);padding-left:16px;font-size:13px;}
+.dict-input-row{display:flex;align-items:center;gap:10px;padding:8px 0;}
+.dict-input-row label{font-size:13.5px;flex:1;line-height:1.6;}
+.dict-input{border:none;border-bottom:2px solid var(--border);outline:none;font-size:14px;font-family:inherit;padding:4px 8px;min-width:200px;background:transparent;}
+.dict-input:focus{border-color:var(--primary);}
+
+/* Rewrite */
+.rw-row{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.rw-row:last-child{border-bottom:none;}
+.rw-original{font-size:14px;margin-bottom:6px;line-height:1.6;}
+.rw-prompt{font-size:14px;color:var(--muted);margin-bottom:6px;}
+.rw-input{width:100%;border:none;border-bottom:2px solid var(--border);outline:none;font-size:14px;font-family:inherit;padding:6px 4px;background:transparent;}
+.rw-input:focus{border-color:var(--primary);}
+
+/* Sign/notice */
+.sign-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:14px;}
+.sign-img-box{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:16px;}
+.sign-visual{border:3px solid #333;border-radius:50%;width:90px;height:90px;display:flex;align-items:center;justify-content:center;background:#fff;position:relative;}
+.sign-visual svg{width:48px;height:48px;}
+.sign-notice-box{border:2px solid #333;border-radius:4px;padding:12px 20px;font-weight:700;text-align:center;font-size:13px;line-height:1.6;}
+.sign-notice-box .notice-title{background:#1a3a6b;color:#fff;padding:4px 12px;margin-bottom:8px;font-size:14px;letter-spacing:1px;}
+
+/* Passage */
+.passage-box{background:#fffef5;border:1px solid #e8d96a;border-radius:10px;padding:16px 20px;margin-bottom:16px;font-size:14px;line-height:1.9;}
+.passage-box .blank{display:inline-block;border-bottom:2px solid var(--primary);min-width:60px;text-align:center;font-weight:600;color:var(--accent);}
+
+/* Submit */
+.submit-wrap{text-align:center;padding:32px 0 20px;}
+.btn-submit{background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:16px 56px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(21,101,192,0.3);}
+
+/* RESULT */
+#result{display:none;}
+.result-header{background:linear-gradient(135deg,#1a3a6b,#0d1f3c);color:#fff;padding:40px 24px 32px;text-align:center;}
+.result-header h2{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:6px;}
+.result-header .sub{opacity:0.75;font-size:14px;margin-bottom:24px;}
+.score-circle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:130px;height:130px;border-radius:50%;border:4px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);margin-bottom:16px;}
+.score-circle .snum{font-size:38px;font-weight:700;line-height:1;}
+.score-circle .stot{font-size:13px;opacity:0.7;}
+.result-stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px;}
+.stat-box{background:rgba(255,255,255,0.12);border-radius:10px;padding:10px 16px;text-align:center;}
+.stat-box .val{font-size:20px;font-weight:700;}
+.stat-box .lbl{font-size:11px;opacity:0.7;text-transform:uppercase;letter-spacing:1px;}
+.result-body{max-width:860px;margin:0 auto;padding:28px 20px 60px;}
+.res-section-title{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.rcard{border-radius:10px;padding:14px 18px;margin-bottom:10px;border-left:4px solid transparent;font-size:14px;}
+.rcard.correct{background:#e8f5e9;border-color:var(--green);}
+.rcard.wrong{background:#fdecea;border-color:var(--red);}
+.rcard.open-q{background:#f0f4ff;border-color:var(--accent);}
+.rcard .rq{font-weight:600;margin-bottom:6px;line-height:1.6;}
+.rcard .ra{color:var(--green);font-weight:600;}
+.rcard .rw{color:var(--red);}
+.rcard .ans-key{color:var(--green);font-weight:600;margin-top:4px;font-size:13px;}
+.rcard .hint{color:#5a6a8a;font-size:13px;margin-top:4px;line-height:1.5;}
+.print-btn{display:block;margin:0 auto 16px;padding:12px 32px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;}
+.retry-banner{background:linear-gradient(135deg,#bf360c,#7f0000);color:#fff;border-radius:12px;padding:22px 24px;margin:0 auto 24px;max-width:860px;text-align:center;}
+.retry-banner h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.retry-banner p{font-size:13px;opacity:0.9;margin-bottom:14px;}
+.retry-count-badge{display:inline-block;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.5);border-radius:20px;padding:3px 14px;font-size:13px;font-weight:700;margin-bottom:12px;}
+.btn-retry-all{background:#fff;color:#bf360c;border:none;border-radius:var(--radius);padding:11px 32px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;}
+
+@media(max-width:600px){.quiz-body,.result-body{padding:14px 10px 50px;}.question-card,.sign-card,.rcard{padding:12px;}.tf-btns{flex-direction:column;gap:4px;}.wf-input{width:110px;}}
+@media print{.quiz-header,.print-btn,.btn-submit,.retry-banner{display:none!important;}body{background:#fff;}}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-card">
+    <div class="label">Chuẩn Bị Cho Kì Thi Vào Lớp 10 THPT</div>
+    <h1>Đề Dự Đoán Kì Thi Vào Lớp 10 – Năm Học 2026-2027</h1>
+    <h2>Đề Số 1 – Thành Phố Hồ Chí Minh</h2>
+    <p>40 câu · Phát âm · Từ vựng · Đọc hiểu · Biển báo · Điền từ vào đoạn văn · Dạng từ · Từ điển · Viết lại câu</p>
+    <div class="info-chips">
+      <span class="chip">📝 40 câu</span>
+      <span class="chip">⏱ 60 phút</span>
+      <span class="chip">🎯 Đủ dạng bài thi</span>
+    </div>
+    <input type="text" id="studentName" placeholder="Nhập họ và tên của bạn..." maxlength="60"/>
+    <button class="btn-start" onclick="startQuiz()">Bắt đầu làm bài →</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="quiz-header">
+    <div><div class="htitle">Đề Số 1 – TP. HCM 2026-2027</div><div class="hname" id="headerName"></div></div>
+    <div class="timer-box" id="timer">60:00</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+  <div class="quiz-body">
+
+    <!-- SECTION I -->
+    <div class="section-header">
+      <strong>I. Choose the word/phrase/sentence (A, B, C or D) that best fits the space or best answers the question given in each sentence.</strong>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-card">
+      <div class="q-num">Question 1</div>
+      <div class="q-text">Which word has the underlined part pronounced differently from that of the others?</div>
+      <div class="options">
+        <label class="option-label" id="lbl-1-0" onclick="selectOpt(1,0)"><input type="radio" name="q1" value="0"><span class="option-key">A</span><span>divorc<u>ed</u></span></label>
+        <label class="option-label" id="lbl-1-1" onclick="selectOpt(1,1)"><input type="radio" name="q1" value="1"><span class="option-key">B</span><span>admir<u>ed</u></span></label>
+        <label class="option-label" id="lbl-1-2" onclick="selectOpt(1,2)"><input type="radio" name="q1" value="2"><span class="option-key">C</span><span>maintain<u>ed</u></span></label>
+        <label class="option-label" id="lbl-1-3" onclick="selectOpt(1,3)"><input type="radio" name="q1" value="3"><span class="option-key">D</span><span>disturb<u>ed</u></span></label>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card">
+      <div class="q-num">Question 2</div>
+      <div class="q-text">Which word has the underlined part pronounced differently from that of the others?</div>
+      <div class="options">
+        <label class="option-label" id="lbl-2-0" onclick="selectOpt(2,0)"><input type="radio" name="q2" value="0"><span class="option-key">A</span><span><u>b</u>ake</span></label>
+        <label class="option-label" id="lbl-2-1" onclick="selectOpt(2,1)"><input type="radio" name="q2" value="1"><span class="option-key">B</span><span><u>b</u>an</span></label>
+        <label class="option-label" id="lbl-2-2" onclick="selectOpt(2,2)"><input type="radio" name="q2" value="2"><span class="option-key">C</span><span><u>t</u>aste</span></label>
+        <label class="option-label" id="lbl-2-3" onclick="selectOpt(2,3)"><input type="radio" name="q2" value="3"><span class="option-key">D</span><span><u>r</u>ate</span></label>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card">
+      <div class="q-num">Question 3</div>
+      <div class="q-text">Which word has a different stress pattern from that of the others?</div>
+      <div class="options">
+        <label class="option-label" id="lbl-3-0" onclick="selectOpt(3,0)"><input type="radio" name="q3" value="0"><span class="option-key">A</span><span>pricey</span></label>
+        <label class="option-label" id="lbl-3-1" onclick="selectOpt(3,1)"><input type="radio" name="q3" value="1"><span class="option-key">B</span><span>touching</span></label>
+        <label class="option-label" id="lbl-3-2" onclick="selectOpt(3,2)"><input type="radio" name="q3" value="2"><span class="option-key">C</span><span>stylish</span></label>
+        <label class="option-label" id="lbl-3-3" onclick="selectOpt(3,3)"><input type="radio" name="q3" value="3"><span class="option-key">D</span><span>obese</span></label>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card">
+      <div class="q-num">Question 4</div>
+      <div class="q-text">Which word has a different stress pattern from that of the others?</div>
+      <div class="options">
+        <label class="option-label" id="lbl-4-0" onclick="selectOpt(4,0)"><input type="radio" name="q4" value="0"><span class="option-key">A</span><span>refreshing</span></label>
+        <label class="option-label" id="lbl-4-1" onclick="selectOpt(4,1)"><input type="radio" name="q4" value="1"><span class="option-key">B</span><span>various</span></label>
+        <label class="option-label" id="lbl-4-2" onclick="selectOpt(4,2)"><input type="radio" name="q4" value="2"><span class="option-key">C</span><span>natural</span></label>
+        <label class="option-label" id="lbl-4-3" onclick="selectOpt(4,3)"><input type="radio" name="q4" value="3"><span class="option-key">D</span><span>nourishing</span></label>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card">
+      <div class="q-num">Question 5</div>
+      <div class="q-text">George: What is your ________ ? Are you a teacher?</div>
+      <div class="q-sub">Linda: No, I'm a lawyer.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-5-0" onclick="selectOpt(5,0)"><input type="radio" name="q5" value="0"><span class="option-key">A</span><span>address</span></label>
+        <label class="option-label" id="lbl-5-1" onclick="selectOpt(5,1)"><input type="radio" name="q5" value="1"><span class="option-key">B</span><span>list</span></label>
+        <label class="option-label" id="lbl-5-2" onclick="selectOpt(5,2)"><input type="radio" name="q5" value="2"><span class="option-key">C</span><span>job</span></label>
+        <label class="option-label" id="lbl-5-3" onclick="selectOpt(5,3)"><input type="radio" name="q5" value="3"><span class="option-key">D</span><span>name</span></label>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card">
+      <div class="q-num">Question 6</div>
+      <div class="q-text">Coach: Practicing teamwork will help you become a better player.</div>
+      <div class="q-sub">Player: I agree. I often work with my team, ________ we achieve great results together.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-6-0" onclick="selectOpt(6,0)"><input type="radio" name="q6" value="0"><span class="option-key">A</span><span>but</span></label>
+        <label class="option-label" id="lbl-6-1" onclick="selectOpt(6,1)"><input type="radio" name="q6" value="1"><span class="option-key">B</span><span>and</span></label>
+        <label class="option-label" id="lbl-6-2" onclick="selectOpt(6,2)"><input type="radio" name="q6" value="2"><span class="option-key">C</span><span>or</span></label>
+        <label class="option-label" id="lbl-6-3" onclick="selectOpt(6,3)"><input type="radio" name="q6" value="3"><span class="option-key">D</span><span>although</span></label>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card">
+      <div class="q-num">Question 7</div>
+      <div class="q-text">Jake: Where is Mia now?</div>
+      <div class="q-sub">Chris: She is sitting ________ the chair and reading a book.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-7-0" onclick="selectOpt(7,0)"><input type="radio" name="q7" value="0"><span class="option-key">A</span><span>in</span></label>
+        <label class="option-label" id="lbl-7-1" onclick="selectOpt(7,1)"><input type="radio" name="q7" value="1"><span class="option-key">B</span><span>for</span></label>
+        <label class="option-label" id="lbl-7-2" onclick="selectOpt(7,2)"><input type="radio" name="q7" value="2"><span class="option-key">C</span><span>at</span></label>
+        <label class="option-label" id="lbl-7-3" onclick="selectOpt(7,3)"><input type="radio" name="q7" value="3"><span class="option-key">D</span><span>on</span></label>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card">
+      <div class="q-num">Question 8</div>
+      <div class="q-text">Teacher: When will the final exam take place?</div>
+      <div class="q-sub">Student: It will be held ________ May this year.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-8-0" onclick="selectOpt(8,0)"><input type="radio" name="q8" value="0"><span class="option-key">A</span><span>at</span></label>
+        <label class="option-label" id="lbl-8-1" onclick="selectOpt(8,1)"><input type="radio" name="q8" value="1"><span class="option-key">B</span><span>on</span></label>
+        <label class="option-label" id="lbl-8-2" onclick="selectOpt(8,2)"><input type="radio" name="q8" value="2"><span class="option-key">C</span><span>in</span></label>
+        <label class="option-label" id="lbl-8-3" onclick="selectOpt(8,3)"><input type="radio" name="q8" value="3"><span class="option-key">D</span><span>for</span></label>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card">
+      <div class="q-num">Question 9</div>
+      <div class="q-text">Emily: We need someone to lead the art project.</div>
+      <div class="q-sub">Anna: I think my friend Laura, ________ is very creative, will be a good choice.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-9-0" onclick="selectOpt(9,0)"><input type="radio" name="q9" value="0"><span class="option-key">A</span><span>whom</span></label>
+        <label class="option-label" id="lbl-9-1" onclick="selectOpt(9,1)"><input type="radio" name="q9" value="1"><span class="option-key">B</span><span>that</span></label>
+        <label class="option-label" id="lbl-9-2" onclick="selectOpt(9,2)"><input type="radio" name="q9" value="2"><span class="option-key">C</span><span>who</span></label>
+        <label class="option-label" id="lbl-9-3" onclick="selectOpt(9,3)"><input type="radio" name="q9" value="3"><span class="option-key">D</span><span>which</span></label>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card">
+      <div class="q-num">Question 10</div>
+      <div class="q-text">Anna: What's the food like at the new restaurant?</div>
+      <div class="q-sub">Mike: It's ________; I don't think I'll go there again.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-10-0" onclick="selectOpt(10,0)"><input type="radio" name="q10" value="0"><span class="option-key">A</span><span>delicious</span></label>
+        <label class="option-label" id="lbl-10-1" onclick="selectOpt(10,1)"><input type="radio" name="q10" value="1"><span class="option-key">B</span><span>excellent</span></label>
+        <label class="option-label" id="lbl-10-2" onclick="selectOpt(10,2)"><input type="radio" name="q10" value="2"><span class="option-key">C</span><span>amazing</span></label>
+        <label class="option-label" id="lbl-10-3" onclick="selectOpt(10,3)"><input type="radio" name="q10" value="3"><span class="option-key">D</span><span>bland</span></label>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-card">
+      <div class="q-num">Question 11</div>
+      <div class="q-text">Sarah: Did you find the information for your project?</div>
+      <div class="q-sub">Emily: Yes, I ________ across it while browsing the library catalogue.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-11-0" onclick="selectOpt(11,0)"><input type="radio" name="q11" value="0"><span class="option-key">A</span><span>came</span></label>
+        <label class="option-label" id="lbl-11-1" onclick="selectOpt(11,1)"><input type="radio" name="q11" value="1"><span class="option-key">B</span><span>looked</span></label>
+        <label class="option-label" id="lbl-11-2" onclick="selectOpt(11,2)"><input type="radio" name="q11" value="2"><span class="option-key">C</span><span>ran</span></label>
+        <label class="option-label" id="lbl-11-3" onclick="selectOpt(11,3)"><input type="radio" name="q11" value="3"><span class="option-key">D</span><span>watched</span></label>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-card">
+      <div class="q-num">Question 12</div>
+      <div class="q-text">Emily: What's your favourite way to spend your leisure time?</div>
+      <div class="q-sub">Ethan: I enjoy physical ________ like playing basketball with friends.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-12-0" onclick="selectOpt(12,0)"><input type="radio" name="q12" value="0"><span class="option-key">A</span><span>schedules</span></label>
+        <label class="option-label" id="lbl-12-1" onclick="selectOpt(12,1)"><input type="radio" name="q12" value="1"><span class="option-key">B</span><span>activities</span></label>
+        <label class="option-label" id="lbl-12-2" onclick="selectOpt(12,2)"><input type="radio" name="q12" value="2"><span class="option-key">C</span><span>abilities</span></label>
+        <label class="option-label" id="lbl-12-3" onclick="selectOpt(12,3)"><input type="radio" name="q12" value="3"><span class="option-key">D</span><span>amenities</span></label>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-card">
+      <div class="q-num">Question 13</div>
+      <div class="q-text">Mike: I'm sorry for being late.</div>
+      <div class="q-sub">Anna: ________</div>
+      <div class="options">
+        <label class="option-label" id="lbl-13-0" onclick="selectOpt(13,0)"><input type="radio" name="q13" value="0"><span class="option-key">A</span><span>I'm fine, thanks.</span></label>
+        <label class="option-label" id="lbl-13-1" onclick="selectOpt(13,1)"><input type="radio" name="q13" value="1"><span class="option-key">B</span><span>I won't.</span></label>
+        <label class="option-label" id="lbl-13-2" onclick="selectOpt(13,2)"><input type="radio" name="q13" value="2"><span class="option-key">C</span><span>You're bad.</span></label>
+        <label class="option-label" id="lbl-13-3" onclick="selectOpt(13,3)"><input type="radio" name="q13" value="3"><span class="option-key">D</span><span>No problem!</span></label>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-card">
+      <div class="q-num">Question 14</div>
+      <div class="q-text">Lucy: "________"</div>
+      <div class="q-sub">Kate: "Are you going to keep them or send them to a rescue?"</div>
+      <div class="options">
+        <label class="option-label" id="lbl-14-0" onclick="selectOpt(14,0)"><input type="radio" name="q14" value="0"><span class="option-key">A</span><span>I like dogs and my mum has just bought one from the shop.</span></label>
+        <label class="option-label" id="lbl-14-1" onclick="selectOpt(14,1)"><input type="radio" name="q14" value="1"><span class="option-key">B</span><span>There was a crate with three cats inside in front of my house.</span></label>
+        <label class="option-label" id="lbl-14-2" onclick="selectOpt(14,2)"><input type="radio" name="q14" value="2"><span class="option-key">C</span><span>My sister is allergic to cat hair so she doesn't have one.</span></label>
+        <label class="option-label" id="lbl-14-3" onclick="selectOpt(14,3)"><input type="radio" name="q14" value="3"><span class="option-key">D</span><span>Maybe I will consider getting another cat.</span></label>
+      </div>
+    </div>
+
+    <!-- SECTION II -->
+    <div class="section-header">
+      <strong>II. Look at the sign or the notice. Choose the best answer (A, B, C, or D) for questions 15 and 16.</strong>
+    </div>
+
+    <!-- Q15 -->
+    <div class="sign-card">
+      <div class="q-num">Question 15</div>
+      <div class="sign-img-box">
+        <div style="text-align:center">
+          <div class="sign-visual">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="27" stroke="red" stroke-width="5" fill="white"/>
+              <line x1="10" y1="10" x2="50" y2="50" stroke="red" stroke-width="5"/>
+              <path d="M30 20 L25 35 L30 33 L35 35 Z" fill="#555"/>
+              <path d="M25 35 Q30 45 35 35" fill="#555"/>
+            </svg>
+          </div>
+          <div style="font-size:11px;color:#555;margin-top:4px;">No fire / flame sign</div>
+        </div>
+      </div>
+      <div class="q-text">What does this sign indicate?</div>
+      <div class="options">
+        <label class="option-label" id="lbl-15-0" onclick="selectOpt(15,0)"><input type="radio" name="q15" value="0"><span class="option-key">A</span><span>Fire is allowed in this area but be cautious.</span></label>
+        <label class="option-label" id="lbl-15-1" onclick="selectOpt(15,1)"><input type="radio" name="q15" value="1"><span class="option-key">B</span><span>This is a designated area for burning waste.</span></label>
+        <label class="option-label" id="lbl-15-2" onclick="selectOpt(15,2)"><input type="radio" name="q15" value="2"><span class="option-key">C</span><span>No open flames or fires are allowed in this area.</span></label>
+        <label class="option-label" id="lbl-15-3" onclick="selectOpt(15,3)"><input type="radio" name="q15" value="3"><span class="option-key">D</span><span>This area is reserved for fire safety equipment.</span></label>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="sign-card">
+      <div class="q-num">Question 16</div>
+      <div class="sign-img-box">
+        <div class="sign-notice-box">
+          <div class="notice-title">NOTICE</div>
+          <div>DO NOT ENTER</div>
+          <div style="font-size:11px;font-weight:400;margin-top:4px;">EMERGENCY EXIT ONLY</div>
+          <div style="font-size:11px;font-weight:400;">ALARM WILL SOUND</div>
+        </div>
+      </div>
+      <div class="q-text">What does the notice say?</div>
+      <div class="options">
+        <label class="option-label" id="lbl-16-0" onclick="selectOpt(16,0)"><input type="radio" name="q16" value="0"><span class="option-key">A</span><span>You should not enter this area in emergencies.</span></label>
+        <label class="option-label" id="lbl-16-1" onclick="selectOpt(16,1)"><input type="radio" name="q16" value="1"><span class="option-key">B</span><span>You can enter this area when the alarm sounds.</span></label>
+        <label class="option-label" id="lbl-16-2" onclick="selectOpt(16,2)"><input type="radio" name="q16" value="2"><span class="option-key">C</span><span>You cannot enter this area except for emergencies.</span></label>
+        <label class="option-label" id="lbl-16-3" onclick="selectOpt(16,3)"><input type="radio" name="q16" value="3"><span class="option-key">D</span><span>The alarm will sound when you leave this area.</span></label>
+      </div>
+    </div>
+
+    <!-- SECTION III -->
+    <div class="section-header">
+      <strong>III. Choose the word (A, B, C, or D) that best fits each space in the following passage.</strong>
+    </div>
+    <div class="passage-box">
+      Vivian has <strong>(17)</strong> <span class="blank">___</span> great progress in her studies because of her hard work and determination. At first, she struggled with <strong>(18)</strong> <span class="blank">___</span> subjects, especially math and English. However, she decided to change her learning <strong>(19)</strong> <span class="blank">___</span> and focus more on self-study. Every day, it took her a few hours to review her lessons and practice <strong>(20)</strong> <span class="blank">___</span>. Vivian also asked her teachers for <strong>(21)</strong> <span class="blank">___</span> and joined a study group with her classmates. Slowly but surely, Vivian started to understand difficult topics and felt more confident in class. Her teachers noticed her improvement, and her test scores became <strong>(22)</strong> <span class="blank">___</span>. Vivian's success shows that with enough effort, anyone can achieve their goals in learning.
+    </div>
+
+    <!-- Q17 -->
+    <div class="question-card">
+      <div class="q-num">Question 17</div>
+      <div class="options">
+        <label class="option-label" id="lbl-17-0" onclick="selectOpt(17,0)"><input type="radio" name="q17" value="0"><span class="option-key">A</span><span>taken</span></label>
+        <label class="option-label" id="lbl-17-1" onclick="selectOpt(17,1)"><input type="radio" name="q17" value="1"><span class="option-key">B</span><span>made</span></label>
+        <label class="option-label" id="lbl-17-2" onclick="selectOpt(17,2)"><input type="radio" name="q17" value="2"><span class="option-key">C</span><span>kept</span></label>
+        <label class="option-label" id="lbl-17-3" onclick="selectOpt(17,3)"><input type="radio" name="q17" value="3"><span class="option-key">D</span><span>done</span></label>
+      </div>
+    </div>
+    <!-- Q18 -->
+    <div class="question-card">
+      <div class="q-num">Question 18</div>
+      <div class="options">
+        <label class="option-label" id="lbl-18-0" onclick="selectOpt(18,0)"><input type="radio" name="q18" value="0"><span class="option-key">A</span><span>little</span></label>
+        <label class="option-label" id="lbl-18-1" onclick="selectOpt(18,1)"><input type="radio" name="q18" value="1"><span class="option-key">B</span><span>much</span></label>
+        <label class="option-label" id="lbl-18-2" onclick="selectOpt(18,2)"><input type="radio" name="q18" value="2"><span class="option-key">C</span><span>some</span></label>
+        <label class="option-label" id="lbl-18-3" onclick="selectOpt(18,3)"><input type="radio" name="q18" value="3"><span class="option-key">D</span><span>any</span></label>
+      </div>
+    </div>
+    <!-- Q19 -->
+    <div class="question-card">
+      <div class="q-num">Question 19</div>
+      <div class="options">
+        <label class="option-label" id="lbl-19-0" onclick="selectOpt(19,0)"><input type="radio" name="q19" value="0"><span class="option-key">A</span><span>habits</span></label>
+        <label class="option-label" id="lbl-19-1" onclick="selectOpt(19,1)"><input type="radio" name="q19" value="1"><span class="option-key">B</span><span>hobbies</span></label>
+        <label class="option-label" id="lbl-19-2" onclick="selectOpt(19,2)"><input type="radio" name="q19" value="2"><span class="option-key">C</span><span>interests</span></label>
+        <label class="option-label" id="lbl-19-3" onclick="selectOpt(19,3)"><input type="radio" name="q19" value="3"><span class="option-key">D</span><span>passions</span></label>
+      </div>
+    </div>
+    <!-- Q20 -->
+    <div class="question-card">
+      <div class="q-num">Question 20</div>
+      <div class="options">
+        <label class="option-label" id="lbl-20-0" onclick="selectOpt(20,0)"><input type="radio" name="q20" value="0"><span class="option-key">A</span><span>concepts</span></label>
+        <label class="option-label" id="lbl-20-1" onclick="selectOpt(20,1)"><input type="radio" name="q20" value="1"><span class="option-key">B</span><span>experiences</span></label>
+        <label class="option-label" id="lbl-20-2" onclick="selectOpt(20,2)"><input type="radio" name="q20" value="2"><span class="option-key">C</span><span>activities</span></label>
+        <label class="option-label" id="lbl-20-3" onclick="selectOpt(20,3)"><input type="radio" name="q20" value="3"><span class="option-key">D</span><span>exercises</span></label>
+      </div>
+    </div>
+    <!-- Q21 -->
+    <div class="question-card">
+      <div class="q-num">Question 21</div>
+      <div class="options">
+        <label class="option-label" id="lbl-21-0" onclick="selectOpt(21,0)"><input type="radio" name="q21" value="0"><span class="option-key">A</span><span>respect</span></label>
+        <label class="option-label" id="lbl-21-1" onclick="selectOpt(21,1)"><input type="radio" name="q21" value="1"><span class="option-key">B</span><span>advice</span></label>
+        <label class="option-label" id="lbl-21-2" onclick="selectOpt(21,2)"><input type="radio" name="q21" value="2"><span class="option-key">C</span><span>basement</span></label>
+        <label class="option-label" id="lbl-21-3" onclick="selectOpt(21,3)"><input type="radio" name="q21" value="3"><span class="option-key">D</span><span>gratitude</span></label>
+      </div>
+    </div>
+    <!-- Q22 -->
+    <div class="question-card">
+      <div class="q-num">Question 22</div>
+      <div class="options">
+        <label class="option-label" id="lbl-22-0" onclick="selectOpt(22,0)"><input type="radio" name="q22" value="0"><span class="option-key">A</span><span>smaller</span></label>
+        <label class="option-label" id="lbl-22-1" onclick="selectOpt(22,1)"><input type="radio" name="q22" value="1"><span class="option-key">B</span><span>shorter</span></label>
+        <label class="option-label" id="lbl-22-2" onclick="selectOpt(22,2)"><input type="radio" name="q22" value="2"><span class="option-key">C</span><span>higher</span></label>
+        <label class="option-label" id="lbl-22-3" onclick="selectOpt(22,3)"><input type="radio" name="q22" value="3"><span class="option-key">D</span><span>bigger</span></label>
+      </div>
+    </div>
+
+    <!-- SECTION IV -->
+    <div class="section-header">
+      <strong>IV. Read the following brochure. Decide whether the statements from 23 to 26 are True or False and choose the correct answer (A, B, C, or D) to complete the statements in questions 27 and 28.</strong>
+    </div>
+    <div class="passage-box" style="background:#f8fff8;border-color:#a5d6a7;">
+      <div style="text-align:center;font-weight:700;margin-bottom:12px;font-size:15px;">Important Guidelines for the End-of-Term Exams</div>
+      <p>Dear Students,<br>As the end-of-term exams are approaching, please read the following guidelines carefully to ensure a smooth and successful examination process.</p>
+      <br>
+      <p><strong>Exam Schedule:</strong></p>
+      <ul style="margin-left:20px;margin-top:6px;line-height:2;">
+        <li>Dates: From May 20th to May 25th, 2025</li>
+        <li>Time: Exams begin at 8:00 AM sharp each day.</li>
+        <li>Location: School examination rooms (check your room assignments on the notice board).</li>
+      </ul>
+      <br>
+      <p><strong>Before the Exam:</strong></p>
+      <ul style="margin-left:20px;margin-top:6px;line-height:2;">
+        <li>Arrive at least 30 minutes before the exam starts to avoid delays.</li>
+        <li>Bring your student ID and required stationery (pens, pencils, erasers, rulers, etc.).</li>
+        <li>Mobile phones, smartwatches, and electronic devices are strictly prohibited in the exam hall.</li>
+      </ul>
+      <br>
+      <p><strong>During the Exam:</strong></p>
+      <ul style="margin-left:20px;margin-top:6px;line-height:2;">
+        <li>Follow the invigilator's instructions carefully.</li>
+        <li>Keep silent and avoid any communication with other students.</li>
+        <li>Raise your hand if you need assistance or extra paper.</li>
+      </ul>
+      <br>
+      <p><strong>After the Exam:</strong></p>
+      <ul style="margin-left:20px;margin-top:6px;line-height:2;">
+        <li>Submit your exam paper on time. Late submissions will not be accepted.</li>
+        <li>Leave the exam hall quietly to avoid disturbing others.</li>
+      </ul>
+      <br>
+      <p><strong>Important Notes:</strong></p>
+      <ul style="margin-left:20px;margin-top:6px;line-height:2;">
+        <li>Any form of cheating will result in immediate disqualification.</li>
+        <li>Health-related absences must be reported with a medical certificate within 24 hours.</li>
+        <li>Stay calm, prepare well, and give your best effort. For any questions, please contact the Academic Office at academicoffice@school.edu.</li>
+      </ul>
+      <br>
+      <p>Good luck to everyone!<br><strong>The School Administration</strong></p>
+    </div>
+
+    <!-- Q23-26 True/False -->
+    <div class="question-card">
+      <div class="q-num">Questions 23–26 – True / False</div>
+      <div style="margin-bottom:10px;font-size:13px;color:var(--muted);">Read each statement. Click TRUE or FALSE.</div>
+      <div id="tf-container">
+        <div class="tf-row">
+          <div class="tf-qtext"><strong>Q23.</strong> The exams will begin at exactly 8:00 every morning.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" id="tf-23-T" onclick="selectTF(23,'T')">TRUE</button>
+            <button class="tf-btn" id="tf-23-F" onclick="selectTF(23,'F')">FALSE</button>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-qtext"><strong>Q24.</strong> Students should arrive 25 minutes before the exam starts.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" id="tf-24-T" onclick="selectTF(24,'T')">TRUE</button>
+            <button class="tf-btn" id="tf-24-F" onclick="selectTF(24,'F')">FALSE</button>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-qtext"><strong>Q25.</strong> No electronic devices are allowed but smartwatches.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" id="tf-25-T" onclick="selectTF(25,'T')">TRUE</button>
+            <button class="tf-btn" id="tf-25-F" onclick="selectTF(25,'F')">FALSE</button>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-qtext"><strong>Q26.</strong> Cheating will result in a warning and a chance to retake the exam.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" id="tf-26-T" onclick="selectTF(26,'T')">TRUE</button>
+            <button class="tf-btn" id="tf-26-F" onclick="selectTF(26,'F')">FALSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q27 -->
+    <div class="question-card">
+      <div class="q-num">Question 27</div>
+      <div class="q-text">According to the announcement, students must ________.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-27-0" onclick="selectOpt(27,0)"><input type="radio" name="q27" value="0"><span class="option-key">A</span><span>leave the exam hall as soon as they finish their paper</span></label>
+        <label class="option-label" id="lbl-27-1" onclick="selectOpt(27,1)"><input type="radio" name="q27" value="1"><span class="option-key">B</span><span>leave phones and other electronic devices at home</span></label>
+        <label class="option-label" id="lbl-27-2" onclick="selectOpt(27,2)"><input type="radio" name="q27" value="2"><span class="option-key">C</span><span>bring a medical certificate to every exam</span></label>
+        <label class="option-label" id="lbl-27-3" onclick="selectOpt(27,3)"><input type="radio" name="q27" value="3"><span class="option-key">D</span><span>avoid making noise or talking with others during the exam</span></label>
+      </div>
+    </div>
+
+    <!-- Q28 -->
+    <div class="question-card">
+      <div class="q-num">Question 28</div>
+      <div class="q-text">All of the following statements are mentioned in the brochure EXCEPT ________.</div>
+      <div class="options">
+        <label class="option-label" id="lbl-28-0" onclick="selectOpt(28,0)"><input type="radio" name="q28" value="0"><span class="option-key">A</span><span>Those cheating will be suspended from the exam immediately.</span></label>
+        <label class="option-label" id="lbl-28-1" onclick="selectOpt(28,1)"><input type="radio" name="q28" value="1"><span class="option-key">B</span><span>Students can be absent if they have health-related problems.</span></label>
+        <label class="option-label" id="lbl-28-2" onclick="selectOpt(28,2)"><input type="radio" name="q28" value="2"><span class="option-key">C</span><span>Students can raise their hands if they disagree with the invigilator.</span></label>
+        <label class="option-label" id="lbl-28-3" onclick="selectOpt(28,3)"><input type="radio" name="q28" value="3"><span class="option-key">D</span><span>Room assignments can be checked on the notice board.</span></label>
+      </div>
+    </div>
+
+    <!-- SECTION V -->
+    <div class="section-header">
+      <strong>V. Use the correct form of the word given in each sentence.</strong>
+    </div>
+    <div class="question-card">
+      <div class="q-num">Questions 29–34 – Word Form</div>
+      <div id="wf-container">
+        <div class="wf-row">
+          <div class="wf-num">Q29.</div>
+          <div class="wf-q">This plan seems to be <input class="wf-input" id="wf-29" placeholder="..."> for our situation.</div>
+          <div class="wf-word">(suit)</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-num">Q30.</div>
+          <div class="wf-q">The <input class="wf-input" id="wf-30" placeholder="..."> of technology has brought many benefits to modern life.</div>
+          <div class="wf-word">(develop)</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-num">Q31.</div>
+          <div class="wf-q">The team's recent <input class="wf-input" id="wf-31" placeholder="..."> has been disappointing.</div>
+          <div class="wf-word">(perform)</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-num">Q32.</div>
+          <div class="wf-q">Our company aims to provide <input class="wf-input" id="wf-32" placeholder="..."> services for our clients.</div>
+          <div class="wf-word">(profession)</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-num">Q33.</div>
+          <div class="wf-q">The <input class="wf-input" id="wf-33" placeholder="..."> of the experiment was beyond everyone's expectations.</div>
+          <div class="wf-word">(succeed)</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-num">Q34.</div>
+          <div class="wf-q">The new law aims to reduce <input class="wf-input" id="wf-34" placeholder="..."> in public places.</div>
+          <div class="wf-word">(pollute)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION VI -->
+    <div class="section-header">
+      <strong>VI. Look at the entry of the word 'access' in a dictionary. Use what you can get from the entry to complete the sentences with two or three words.</strong>
+    </div>
+    <div class="dict-box">
+      <div class="word">access <span class="pos">noun</span></div>
+      <div class="pron">🔊 /ˈækses/</div>
+      <div style="font-size:12px;color:var(--muted);margin:4px 0;">[uncountable]</div>
+      <div class="def">1 ★ the opportunity or right to use something or to see somebody/something</div>
+      <div class="ex">• <em>High-speed <strong>internet access</strong> has become a necessity.</em></div>
+      <div class="ex">• <em>access to something/somebody</em></div>
+      <div class="ex">• <em>You need a password to <strong>get access</strong> to the computer system.</em></div>
+      <div class="ex">• <em>access to information/services/resources</em></div>
+    </div>
+    <div class="question-card">
+      <div class="q-num">Questions 35–36 – Dictionary Usage</div>
+      <div class="dict-input-row">
+        <label><strong>Q35.</strong> Students must register to <input class="dict-input" id="dict-35" placeholder="... (2-3 words)"> the online library.</label>
+      </div>
+      <div class="dict-input-row">
+        <label><strong>Q36.</strong> If you work or study online, you will need reliable <input class="dict-input" id="dict-36" placeholder="... (2-3 words)">.</label>
+      </div>
+    </div>
+
+    <!-- SECTION VII -->
+    <div class="section-header">
+      <strong>VII. Rewrite each of the following sentences in another way so that it means almost the same as the sentence printed before it.</strong>
+    </div>
+    <div class="question-card">
+      <div class="q-num">Questions 37–40 – Sentence Rewriting</div>
+      <div id="rw-container">
+        <div class="rw-row">
+          <div class="rw-original"><strong>Q37.</strong> Jimmy is confident in his decision to leave.</div>
+          <div class="rw-prompt">→ Jimmy has <input class="rw-input" id="rw-37" placeholder="..."></div>
+        </div>
+        <div class="rw-row">
+          <div class="rw-original"><strong>Q38.</strong> The student was so lazy that he didn't study for the final exam.</div>
+          <div class="rw-prompt">→ He was such <input class="rw-input" id="rw-38" placeholder="..."></div>
+        </div>
+        <div class="rw-row">
+          <div class="rw-original"><strong>Q39.</strong> It takes Tim 30 minutes to prepare for school every morning.</div>
+          <div class="rw-prompt">→ Tim spends <input class="rw-input" id="rw-39" placeholder="..."></div>
+        </div>
+        <div class="rw-row">
+          <div class="rw-original"><strong>Q40.</strong> I have never met someone as interesting as John.</div>
+          <div class="rw-prompt">→ John is <input class="rw-input" id="rw-40" placeholder="..."></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="btn-submit" onclick="submitQuiz()">Nộp bài & Xem kết quả</button>
+    </div>
+  </div><!-- end quiz-body -->
+</div><!-- end quiz -->
+
+<!-- RESULT -->
+<div id="result">
+  <div class="result-header">
+    <h2 id="resultName"></h2>
+    <div class="sub" id="resultSub"></div>
+    <div class="score-circle"><div class="snum" id="scoreNum"></div><div class="stot" id="scoreTot"></div></div>
+    <div class="result-stats">
+      <div class="stat-box"><div class="val" id="statCorrect"></div><div class="lbl">MC đúng</div></div>
+      <div class="stat-box"><div class="val" id="statWrong"></div><div class="lbl">MC sai</div></div>
+      <div class="stat-box"><div class="val" id="statTF"></div><div class="lbl">T/F đúng</div></div>
+      <div class="stat-box"><div class="val" id="statTime"></div><div class="lbl">Thời gian</div></div>
+    </div>
+  </div>
+
+  <div class="result-body">
+    <button class="print-btn" onclick="window.print()">📸 In / Lưu kết quả</button>
+
+    <div class="res-section-title">✅ Phần I–IV: Multiple Choice – Kết quả</div>
+    <div id="mcResult"></div>
+
+    <div class="res-section-title">✅ Phần IV (Q23–26): True / False – Kết quả</div>
+    <div id="tfResult"></div>
+
+    <div class="res-section-title">📝 Phần V–VII: Tự luận – Đáp án gợi ý</div>
+    <div id="openResult"></div>
+  </div>
+</div>
+
+<script>
+// ======== DATA ========
+const MC_ANSWERS = {
+  1:0, 2:1, 3:3, 4:0, 5:2,
+  6:1, 7:3, 8:2, 9:2, 10:3,
+  11:0, 12:1, 13:3, 14:1,
+  15:2, 16:2,
+  17:1, 18:2, 19:0, 20:3, 21:1, 22:2,
+  27:3, 28:2
+};
+
+const MC_HINTS = {
+  1:"'divorced' /d/ âm cuối, các từ còn lại /-d/ đều giống nhau.",
+  2:"'ban' phát âm /æ/ khác với bake/taste/rate đều có âm /eɪ/.",
+  3:"'obese' /oʊˈbiːs/ nhấn âm 2, còn pricey/touching/stylish nhấn âm 1.",
+  4:"'refreshing' /rɪˈfrɛʃɪŋ/ nhấn âm 2, various/natural/nourishing nhấn âm 1.",
+  5:"'What is your job?' = hỏi nghề nghiệp → 'No, I'm a lawyer'.",
+  6:"'and' nối hai mệnh đề cùng chiều (work with team AND achieve results).",
+  7:"'sit on the chair' = ngồi trên ghế. Cụm cố định: sit ON.",
+  8:"'in May' = IN + tháng. Cụm cố định.",
+  9:"Laura là người cụ thể (my friend Laura) → non-defining: 'who' (không dùng 'that').",
+  10:"'bland' = nhạt nhẽo, không ngon → không muốn quay lại.",
+  11:"'come across' = tình cờ gặp/thấy. Cụm phrasal verb cố định.",
+  12:"'physical activities' = hoạt động thể chất. activities đi với physical.",
+  13:"'No problem!' = phản hồi thích hợp khi ai đó xin lỗi.",
+  14:"Kate hỏi 'keep or send to rescue?' → Lucy phải nói về việc tìm thấy mèo → B.",
+  15:"Biển cấm lửa = No open flames or fires are allowed.",
+  16:"DO NOT ENTER – EMERGENCY EXIT ONLY = Không vào trừ trường hợp khẩn cấp.",
+  17:"'make progress' = cụm cố định (tiến bộ).",
+  18:"'some subjects' = một số môn học (countable plural).",
+  19:"'learning habits' = thói quen học tập.",
+  20:"'practice exercises' = luyện tập bài tập.",
+  21:"'ask for advice' = xin lời khuyên.",
+  22:"'scores became higher' = điểm số cao hơn.",
+  27:"'avoid making noise or talking with others' = Keep silent during exam.",
+  28:"Brochure nói 'raise your hand if you need assistance or extra paper' (KHÔNG nói disagree with invigilator)."
+};
+
+const TF_ANSWERS = {23:'T', 24:'F', 25:'F', 26:'F'};
+const TF_EXPLAIN = {
+  23:"TRUE – 'Exams begin at 8:00 AM sharp each day.'",
+  24:"FALSE – Phải đến ÍT NHẤT 30 phút trước (not 25).",
+  25:"FALSE – 'Mobile phones, smartwatches, AND electronic devices are strictly prohibited' – tất cả đều bị cấm.",
+  26:"FALSE – 'Any form of cheating will result in IMMEDIATE DISQUALIFICATION' (không phải cảnh cáo)."
+};
+
+const OPEN_ANSWERS = {
+  29:"suitable",
+  30:"development",
+  31:"performance",
+  32:"professional",
+  33:"success",
+  34:"pollution",
+  35:"get access to / have access to",
+  36:"internet access",
+  37:"confidence in his decision to leave.",
+  38:"a lazy student that he didn't study for the final exam.",
+  39:"30 minutes preparing for school every morning.",
+  40:"the most interesting person I have ever met."
+};
+
+// ======== STATE ========
+const TOTAL_TIME = 60*60;
+let timerInterval, startTime, elapsed = 0;
+let mcSelected = {};
+let tfSelected = {};
+let retryCount = 0;
+let name = '';
+
+function startQuiz(){
+  name = document.getElementById('studentName').value.trim();
+  if(!name){alert('Vui lòng nhập họ và tên!');return;}
+  document.getElementById('headerName').textContent = name;
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  startTime = Date.now();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer(){
+  elapsed = Math.floor((Date.now()-startTime)/1000);
+  const rem = TOTAL_TIME - elapsed;
+  if(rem<=0){submitQuiz();return;}
+  const m = Math.floor(rem/60).toString().padStart(2,'0');
+  const s = (rem%60).toString().padStart(2,'0');
+  const tb = document.getElementById('timer');
+  tb.textContent = `${m}:${s}`;
+  if(rem<=300)tb.classList.add('urgent');else tb.classList.remove('urgent');
+}
+
+function selectOpt(qi, oi){
+  mcSelected[qi] = oi;
+  for(let j=0;j<4;j++){
+    const l = document.getElementById(`lbl-${qi}-${j}`);
+    if(l) l.classList.toggle('selected', j===oi);
+  }
+  updateProgress();
+}
+
+function selectTF(qi, val){
+  tfSelected[qi] = val;
+  ['T','F'].forEach(v=>{
+    const btn = document.getElementById(`tf-${qi}-${v}`);
+    if(btn){
+      btn.classList.remove('sel-true','sel-false');
+      if(v===val) btn.classList.add(val==='T'?'sel-true':'sel-false');
+    }
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const mcDone = Object.keys(mcSelected).length;
+  const tfDone = Object.keys(tfSelected).length;
+  const total = Object.keys(MC_ANSWERS).length + Object.keys(TF_ANSWERS).length;
+  document.getElementById('progressBar').style.width = ((mcDone+tfDone)/total*100)+'%';
+}
+
+function submitQuiz(){
+  clearInterval(timerInterval);
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+
+  // Tính điểm MC
+  let mcCorrect=0, mcWrong=0;
+  const mcDiv = document.getElementById('mcResult');
+  mcDiv.innerHTML = '';
+  Object.keys(MC_ANSWERS).forEach(q=>{
+    const qi = parseInt(q);
+    const correct = MC_ANSWERS[qi];
+    const chosen = mcSelected[qi];
+    const isCorrect = chosen === correct;
+    if(isCorrect) mcCorrect++; else mcWrong++;
+    const opts = ['A','B','C','D'];
+    const card = document.createElement('div');
+    card.className = `rcard ${isCorrect?'correct':'wrong'}`;
+    card.innerHTML = `<div class="rq">Question ${qi} ${isCorrect?'✅':'❌'}</div>
+      ${chosen!==undefined?`<div class="${isCorrect?'ra':'rw'}">Bạn chọn: ${opts[chosen]}</div>`:'<div class="rw">Chưa trả lời</div>'}
+      ${!isCorrect?`<div class="ans-key">Đáp án đúng: ${opts[correct]}</div>`:''}
+      <div class="hint">💡 ${MC_HINTS[qi]||''}</div>`;
+    mcDiv.appendChild(card);
+  });
+
+  // True/False
+  let tfCorrect=0;
+  const tfDiv = document.getElementById('tfResult');
+  tfDiv.innerHTML = '';
+  Object.keys(TF_ANSWERS).forEach(q=>{
+    const qi = parseInt(q);
+    const correct = TF_ANSWERS[qi];
+    const chosen = tfSelected[qi];
+    const isCorrect = chosen === correct;
+    if(isCorrect) tfCorrect++;
+    const card = document.createElement('div');
+    card.className = `rcard ${isCorrect?'correct':'wrong'}`;
+    card.innerHTML = `<div class="rq">Question ${qi} ${isCorrect?'✅':'❌'}</div>
+      ${chosen?`<div class="${isCorrect?'ra':'rw'}">Bạn chọn: ${chosen}</div>`:'<div class="rw">Chưa trả lời</div>'}
+      ${!isCorrect?`<div class="ans-key">Đáp án đúng: ${correct}</div>`:''}
+      <div class="hint">💡 ${TF_EXPLAIN[qi]}</div>`;
+    tfDiv.appendChild(card);
+  });
+
+  // Open questions
+  const openDiv = document.getElementById('openResult');
+  openDiv.innerHTML = '';
+  const openQs = [
+    {id:'wf-29',q:'Q29. This plan seems to be ___ for our situation. (suit)',ans:OPEN_ANSWERS[29]},
+    {id:'wf-30',q:'Q30. The ___ of technology... (develop)',ans:OPEN_ANSWERS[30]},
+    {id:'wf-31',q:'Q31. The team\'s recent ___ (perform)',ans:OPEN_ANSWERS[31]},
+    {id:'wf-32',q:'Q32. provide ___ services (profession)',ans:OPEN_ANSWERS[32]},
+    {id:'wf-33',q:'Q33. The ___ of the experiment (succeed)',ans:OPEN_ANSWERS[33]},
+    {id:'wf-34',q:'Q34. reduce ___ in public places (pollute)',ans:OPEN_ANSWERS[34]},
+    {id:'dict-35',q:'Q35. Students must register to ___ the online library.',ans:OPEN_ANSWERS[35]},
+    {id:'dict-36',q:'Q36. You will need reliable ___.',ans:OPEN_ANSWERS[36]},
+    {id:'rw-37',q:'Q37. Jimmy has ___',ans:OPEN_ANSWERS[37]},
+    {id:'rw-38',q:'Q38. He was such ___',ans:OPEN_ANSWERS[38]},
+    {id:'rw-39',q:'Q39. Tim spends ___',ans:OPEN_ANSWERS[39]},
+    {id:'rw-40',q:'Q40. John is ___',ans:OPEN_ANSWERS[40]},
+  ];
+  openQs.forEach(item=>{
+    const input = document.getElementById(item.id);
+    const val = input ? input.value.trim() : '';
+    const card = document.createElement('div');
+    card.className = 'rcard open-q';
+    card.innerHTML = `<div class="rq">${item.q}</div>
+      <div style="color:#5a6a8a;font-size:13px;margin-top:4px;">Bạn viết: <em>${val||'(chưa trả lời)'}</em></div>
+      <div class="ans-key" style="margin-top:6px;">Đáp án gợi ý: <strong>${item.ans}</strong></div>`;
+    openDiv.appendChild(card);
+  });
+
+  // Stats
+  const em = Math.floor(elapsed/60).toString().padStart(2,'0');
+  const es = (elapsed%60).toString().padStart(2,'0');
+  const totalMC = Object.keys(MC_ANSWERS).length;
+  const pct = Math.round((mcCorrect+tfCorrect)/(totalMC+4)*100);
+  document.getElementById('resultName').textContent = name;
+  document.getElementById('resultSub').textContent = `Đề Số 1 – TP. HCM 2026-2027 | ${new Date().toLocaleTimeString('vi-VN')}`;
+  document.getElementById('scoreNum').textContent = pct+'%';
+  document.getElementById('scoreTot').textContent = `${mcCorrect+tfCorrect}/${totalMC+4} MC+T/F`;
+  document.getElementById('statCorrect').textContent = mcCorrect+'/'+totalMC;
+  document.getElementById('statWrong').textContent = mcWrong;
+  document.getElementById('statTF').textContent = tfCorrect+'/4';
+  document.getElementById('statTime').textContent = `${em}:${es}`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
